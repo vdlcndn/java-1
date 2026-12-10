@@ -7,7 +7,7 @@ public class practice {
     public static void main(String[] args) {
         Scanner scan = new Scanner(System.in);
         
-        System.out.println("Combining two ages shsehs:")
+        System.out.println("Combining two ages shsehs:");
         System.out.println(" 1st age: ");
             int age_1 = scan.nextInt();
 
@@ -16,6 +16,7 @@ public class practice {
 
         int combined_age = age_1 + age_2;
         System.out.println(" The combined age is: " + combined_age);
-    } 
- }
+
+        scan.close();
+    }
 }
