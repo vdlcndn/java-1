@@ -1,6 +1,6 @@
 # ☕ Unit 01: Intro to Java (Kid-Friendly Guide!)
 
-> **Para kanino ito?** Para sa kahit sinong gustong matuto ng Java — kahit 10 years old ka pa lang! Walang nakakalitong salita dito, puro madadaling paliwanag at halimbawa lang. 🚀
+> **Para kanino ito?** Para sa kahit sinong gustong matuto ng Java kahit 10 years old ka pa lang! Walang nakakalitong salita dito, puro madadaling paliwanag at halimbawa lang.
 
 ---
 
@@ -79,19 +79,128 @@ Ang **OOP** ay isang paraan ng paggawa ng program na parang naglalaro ka ng **LE
 3. **Class** — Ito ang **blueprint** o **hulmahan** (parang cookie cutter!) kung saan ginagawa ang mga objects.
    - *Halimbawa:* Ang `Fish` class ay may blueprint na: *Name, Age, Breed, Gender*. Mula sa isang blueprint, makakagawa ka ng maraming isda tulad nina *Jops*, *Karen*, at *Fhiel*!
 
+#### 🧩 Halimbawa ng Code Structure (Class, Object, at Method):
+
+```java
+// 1. CLASS (Ito ang Blueprint / Hulmahan ng Aso)
+class Dog {
+    // STATE (Mga katangian ng aso)
+    String name;
+    String color;
+
+    // METHOD / BEHAVIOR (Mga ginagawa ng aso)
+    void bark() {
+        System.out.println(name + " says: Aw! Aw!");
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        // 2. OBJECT (Gumawa tayo ng totoong aso gamit ang Dog blueprint!)
+        Dog myDog = new Dog();
+        myDog.name = "Bantay";
+        myDog.color = "Brown";
+
+        // 3. Tawagin ang METHOD ng object
+        myDog.bark();
+    }
+}
+```
+
+**Resulta sa Terminal:**
+```text
+Bantay says: Aw! Aw!
+```
+
 ### 3 Powers (Design Principles) ng OOP:
 
 - **1. Encapsulation (Pagtatago ng Detalye / "Capsule")**
-  - Parang isang **remote control** o **kapsula**: pinipindot mo lang ang buttons sa labas, pero nakatago sa loob ang mga nakakalitong wires. Tinatawag din itong *information hiding*.
+  - Parang isang **remote control** o **alkansya**: pinipindot mo lang ang buttons sa labas, pero nakatago sa loob ang pera o wires. Tinatawag din itong *information hiding*.
+  ```java
+  class Alkansya {
+      private int pera = 50; // Nakatago! Hindi puwedeng basta kunin sa labas
+
+      public int silipinAngPera() {
+          return pera; // Ito lang ang puwedeng gamitin para makita ang laman
+      }
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          Alkansya a = new Alkansya();
+          System.out.println("Laman ng alkansya: " + a.silipinAngPera());
+      }
+  }
+  ```
+  **Resulta sa Terminal:**
+  ```text
+  Laman ng alkansya: 50
+  ```
+
 - **2. Polymorphism (Isang Utos, Iba-ibang Aksyon)**
   - Isang method o utos lang ang ibibigay mo, pero iba-iba ang gagawin depende kung sino ang gumagawa!
-  - *Halimbawa:* Sabihin mong `"Magsalita!"` — ang aso ay tatahol, ang pusa ay magme-meow.
+  - *Halimbawa:* Sabihin mong `magsalita()` — ang aso ay tatahol, ang pusa ay magme-meow.
+  ```java
+  class Hayop {
+      void magsalita() {
+          System.out.println("May tunog ang hayop...");
+      }
+  }
+  class Aso extends Hayop {
+      void magsalita() { System.out.println("Aso: Aw! Aw!"); }
+  }
+  class Pusa extends Hayop {
+      void magsalita() { System.out.println("Pusa: Meow!"); }
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          Hayop h1 = new Aso();
+          Hayop h2 = new Pusa();
+
+          h1.magsalita(); // Parehong utos, pero iba ang sagot!
+          h2.magsalita();
+      }
+  }
+  ```
+  **Resulta sa Terminal:**
+  ```text
+  Aso: Aw! Aw!
+  Pusa: Meow!
+  ```
+
 - **3. Inheritance (Mana-mana ng Katangian)**
   - Puwedeng magpasa ng katangian ang isang **Parent Class** (superclass) sa mga **Child Classes** (subclasses) para hindi ka na paulit-ulit mag-type ng code!
   - *Halimbawa:*
     - Ang `Vehicle` (Sasakyan) ay may **gulong**.
     - Ang `Bus`, `Motorcycle`, at `Car` ay **nagmamana** ng pagkakaroon ng gulong mula sa `Vehicle` (pero puwede silang magdagdag ng sariling rule: 2 gulong sa motor, 4 sa kotse).
     - Ang `School Bus` at `Electric Bus` ay galing naman sa `Bus`. Lahat ng `School Bus` ay `Vehicle`, pero hindi lahat ng `Vehicle` ay `School Bus`!
+  ```java
+  // Parent Class
+  class Vehicle {
+      void bumusina() {
+          System.out.println("Beep! Beep!");
+      }
+  }
+
+  // Child Class (nagmana ng bumusina() mula sa Vehicle!)
+  class Car extends Vehicle {
+      int gulong = 4;
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          Car myCar = new Car();
+          System.out.println("Gulong ng kotse: " + myCar.gulong);
+          myCar.bumusina(); // Hindi na kailangang isulat ulit sa Car!
+      }
+  }
+  ```
+  **Resulta sa Terminal:**
+  ```text
+  Gulong ng kotse: 4
+  Beep! Beep!
+  ```
 
 ---
 
@@ -123,11 +232,29 @@ Ang **OOP** ay isang paraan ng paggawa ng program na parang naglalaro ka ng **LE
 
 ## ⚙️ Paano Tumatakbo ang Java? (JVM at Byte-Code)
 
-Isipin mong nagsulat ka ng liham sa Java, at kailangan itong basahin ng kahit anong computer:
+Isipin mong nagsulat ka ng liham sa Java, at kailangan itong basahin ng kahit anong computer. Ganito ang pagkakasunod-sunod ng pagtakbo niya:
 
-1. **Java Code (`.java`):** Ito ang code na isinulat mo.
-2. **Java Byte-Code (`.class`):** Isinasalin ng compiler ang Java code mo sa **Byte-Code** — isang espesyal na gitnang wika na pare-pareho para sa lahat ng computers.
-3. **Java Virtual Machine (JVM):** Ito ay parang **kunwaring computer** sa loob ng totoong computer mo. Ang **Interpreter** sa loob ng JVM ang nagbabasa ng Byte-Code at nagsasalin nito sa `0` at `1` para tumakbo sa screen mo!
+```text
+[ 1. Hello.java ]  --(javac compiler)-->  [ 2. Hello.class (Byte-Code) ]  --(java / JVM)-->  [ 3. Screen Output! ]
+```
+
+1. **Java Code (`Hello.java`):** Ito ang code na isinulat mo na naiintindihan ng tao.
+   ```java
+   public class Hello {
+       public static void main(String[] args) {
+           System.out.println("Kumusta, Java!");
+       }
+   }
+   ```
+2. **Java Byte-Code (`Hello.class`):** Kapag nag-type ka ng `javac Hello.java` sa terminal, isinasalin ng compiler ang code mo sa **Byte-Code** — isang espesyal na sikretong wika na pare-pareho para sa lahat ng computers (Windows, Mac, o Linux).
+   ```text
+   // Hindi na ito nababasa ng tao! Mukha na itong secret computer code:
+   CA FE BA BE 00 00 ... (Byte-Code instructions para sa JVM)
+   ```
+3. **Java Virtual Machine (JVM):** Kapag nag-type ka naman ng `java Hello`, binubuksan ang **JVM** (parang kunwaring computer sa loob ng totoong computer mo). Ang **Interpreter** sa loob ng JVM ang nagbabasa ng `Hello.class` Byte-Code at nagsasalin nito sa `0` at `1` para lumabas sa screen mo!
+   ```text
+   Kumusta, Java!
+   ```
 
 ---
 
@@ -287,11 +414,60 @@ public class MyJavaProgram {
 
 ## 📥 Isa Pang Paraan ng Input: `BufferedReader`
 
-Puwede ring gumamit ng **`BufferedReader`** (galing sa `java.io` package):
-- `read()` — nagbabasa ng isang character lang.
-- `readLine()` — nagbabasa ng isang buong linya ng text.
+Puwede ring gumamit ng **`BufferedReader`** (galing sa `java.io` package) imbes na `Scanner`.
+Kailangan lang nitong mag-import ng `java.io.BufferedReader`, `java.io.InputStreamReader`, at `java.io.IOException`, at maglagay ng `throws IOException` sa tabi ng `main(...)` (o gumamit ng `try-catch`) para handa ang program kung sakaling magka-error sa pagbabasa.
 
-Kailangan lang nitong mag-import ng `java.io.BufferedReader`, `java.io.InputStreamReader`, at `java.io.IOException`, at maglagay ng `throws IOException` sa tabi ng `main(...)` (o gumamit ng `try-catch`).
+May dalawang sikat na method dito:
+
+### 1. `read()` — Nagbabasa ng **isang character** lang
+**Paano ito gumagana?** Hinihintay niya ang ita-type mo, pero ang **pinakaunang letra o character** lang ang kinukuha niya. Dahil numero ang binabalik ng `read()`, nilalagyan natin ng `(char)` sa unahan para maging letra ulit!
+
+```java
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.io.IOException;
+
+public class ReadCharExample {
+    public static void main(String[] args) throws IOException {
+        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+
+        System.out.print("Mag-type ng kahit anong salita: ");
+        char unangLetra = (char) br.read(); // Unang character lang ang kukunin!
+
+        System.out.println("Ang unang character ay: " + unangLetra);
+    }
+}
+```
+**Resulta sa Terminal:**
+```text
+Mag-type ng kahit anong salita: Pizza
+Ang unang character ay: P
+```
+
+### 2. `readLine()` — Nagbabasa ng **isang buong linya** ng text
+**Paano ito gumagana?** Binabasa niya ang **lahat** ng tinype mo sa isang linya (kasama ang mga spaces!) hanggang sa pindutin mo ang `Enter` key.
+
+```java
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.io.IOException;
+
+public class ReadLineExample {
+    public static void main(String[] args) throws IOException {
+        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+
+        System.out.print("Ano ang buong pangalan mo? ");
+        String buongPangalan = br.readLine(); // Kukunin ang buong linya!
+
+        System.out.println("Kumusta, " + buongPangalan + "!");
+    }
+}
+```
+**Resulta sa Terminal:**
+```text
+Ano ang buong pangalan mo? Juan Dela Cruz
+Kumusta, Juan Dela Cruz!
+```
 
 ---
 
